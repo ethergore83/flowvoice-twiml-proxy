@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Twilio TwiML Proxy</title>
+</head>
+<body>
+  <script>
+    (async () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const clientNumber = urlParams.get('clientNumber');
+      const callerId = urlParams.get('callerId');
+
+      if (!clientNumber || !callerId) {
+        document.body.innerHTML = 'Missing params';
+        return;
+      }
+
+      const response = await fetch('https://opwsvpbvoqhhvrbkgxwg.supabase.co/functions/v1/twimlPublic', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9wd3N2cGJ2b3FoaHZyYmtneHdnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzAyNjMwMDksImV4cCI6MjA4NTgzOTAwOX0.LCPy7aJ-Rm5Qr6ZQJxLzjvY2_jveGYVspldpmEtSrTE',
+          'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9wd3N2cGJ2b3FoaHZyYmtneHdnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzAyNjMwMDksImV4cCI6MjA4NTgzOTAwOX0.LCPy7aJ-Rm5Qr6ZQJxLzjvY2_jveGYVspldpmEtSrTE',
+        },
+        body: JSON.stringify({ clientNumber, callerId }),
+      });
+
+      const xml = await response.text();
+      document.open();
+      document.write(xml);
+      document.close();
+    })();
+  </script>
+</body>
+</html>
